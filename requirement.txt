@@ -1,0 +1,7 @@
+fastapi
+sqlalchemy
+sqlacodegen
+bcrypt
+uvicorn
+psycopg2-binary
+slowapi

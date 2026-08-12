@@ -1,0 +1,35 @@
+
+services:
+  web:
+    container_name: test_docker
+    build: .
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    environment:
+     - DATABASE_URL=postgresql://postgres:Password26@db:5432/library
+
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+
+
+
+
+  db:
+    container_name: database
+    image: postgres:18
+
+    ports:
+      - "64:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=Password26
+      - POSTGRES_DB=library
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+
+volumes:
+  pgdata:
